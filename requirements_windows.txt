@@ -1,0 +1,8 @@
+# Pour macOS (lecture de manette uniquement)
+pygame>=2.5.0
+
+# Pour Windows (en plus)
+# Décommentez ces lignes sur Windows:
+# pyinstaller>=6.0.0
+# pyvjoy>=1.0.3
+# pyautogui>=0.9.54

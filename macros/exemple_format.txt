@@ -1,0 +1,56 @@
+# Format de Macro - PS5 Controller
+# Syntaxe simple pour définir des séquences d'inputs
+#
+# COMMANDES DISPONIBLES:
+# 
+# BOUTONS:
+#   press <bouton>          - Appuie sur un bouton
+#   release <bouton>        - Relâche un bouton
+#   tap <bouton>            - Appuie et relâche rapidement (100ms)
+#   hold <bouton> <temps>   - Maintient un bouton pendant X secondes
+#
+# JOYSTICKS:
+#   stick left <x> <y>      - Positionne le joystick gauche (valeurs: -1.0 à 1.0)
+#   stick right <x> <y>     - Positionne le joystick droit
+#   stick center            - Recentre les deux joysticks
+#
+# TRIGGERS:
+#   trigger l2 <valeur>     - Pression L2 (valeurs: 0.0 à 1.0)
+#   trigger r2 <valeur>     - Pression R2
+#
+# TIMING:
+#   wait <secondes>         - Attend X secondes
+#   
+# AUTRES:
+#   # commentaire           - Commentaire (ignoré)
+#   loop <nombre>           - Répète les commandes suivantes (0 = infini)
+#   end                     - Fin de boucle
+#
+# BOUTONS DISPONIBLES:
+#   cross, circle, square, triangle
+#   l1, r1, l3, r3
+#   dpad_up, dpad_down, dpad_left, dpad_right
+#   share, options, ps, touchpad
+#
+# EXEMPLE 1: Combo simple
+tap cross
+wait 0.5
+tap circle
+wait 0.5
+tap square
+
+# EXEMPLE 2: Mouvement avec joystick
+stick left 1.0 0.0
+wait 2.0
+stick left 0.0 0.0
+
+# EXEMPLE 3: Maintenir un bouton
+hold l1 1.0
+tap square
+release l1
+
+# EXEMPLE 4: Boucle
+loop 3
+  tap cross
+  wait 1.0
+end

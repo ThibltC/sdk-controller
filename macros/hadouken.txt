@@ -1,0 +1,15 @@
+# Combo Hadouken - Street Fighter style
+# Séquence: Bas, Bas-Droite, Droite + Carré
+
+# Mouvement du D-Pad
+press dpad_down
+wait 0.1
+release dpad_down
+
+press dpad_right
+wait 0.1
+release dpad_right
+
+# Frappe
+tap square
+wait 0.5

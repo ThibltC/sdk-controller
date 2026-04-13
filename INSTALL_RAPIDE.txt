@@ -1,0 +1,82 @@
+╔══════════════════════════════════════════════════════════════╗
+║                                                              ║
+║   🎮 PS5 MACRO PLAYER - INSTALLATION RAPIDE WINDOWS 🎮      ║
+║                                                              ║
+╚══════════════════════════════════════════════════════════════╝
+
+
+┌──────────────────────────────────────────────────────────────┐
+│  ÉTAPE 1 : INSTALLER VJOY                                    │
+└──────────────────────────────────────────────────────────────┘
+
+1. Aller sur : https://github.com/njz3/vJoy/releases
+2. Télécharger : vJoySetup.exe
+3. Installer et redémarrer Windows
+4. Ouvrir "Configure vJoy" depuis le menu Démarrer
+5. Activer Device #1
+
+   ⚠️  IMPORTANT : Sans vJoy, PS Remote Play ne recevra pas les inputs!
+
+
+┌──────────────────────────────────────────────────────────────┐
+│  ÉTAPE 2 : CRÉER L'EXÉCUTABLE                                │
+└──────────────────────────────────────────────────────────────┘
+
+   Option A - Le plus simple (recommandé):
+   ─────────────────────────────────────────
+   Double-cliquez sur : BUILD.bat
+   
+   Option B - Manuel:
+   ─────────────────────────────────────────
+   1. Ouvrir un terminal dans le dossier
+   2. Taper : pip install pygame pyvjoy pyinstaller
+   3. Taper : python build_exe.py
+
+
+┌──────────────────────────────────────────────────────────────┐
+│  ÉTAPE 3 : UTILISER L'APPLICATION                            │
+└──────────────────────────────────────────────────────────────┘
+
+1. Aller dans : dist/
+2. Lancer : PS5MacroPlayer.exe
+3. Sélectionner un script dans la liste
+4. Choisir backend : "Auto" ou "vJoy"
+5. Cliquer sur "▶️ Lancer"
+
+
+┌──────────────────────────────────────────────────────────────┐
+│  ÉTAPE 4 : CRÉER VOS SCRIPTS                                 │
+└──────────────────────────────────────────────────────────────┘
+
+Créer un fichier .txt dans macros/ :
+
+    # Mon script
+    press cross
+    wait 1.0
+    release cross
+    tap triangle
+
+Commandes : press, release, tap, hold, wait, stick, trigger, loop
+
+
+┌──────────────────────────────────────────────────────────────┐
+│  DISTRIBUER L'APPLICATION                                    │
+└──────────────────────────────────────────────────────────────┘
+
+Copiez ces fichiers ensemble :
+
+    📁 MonDossier/
+       ├── PS5MacroPlayer.exe    (depuis dist/)
+       └── macros/               (avec vos scripts .txt)
+
+C'est tout! Pas besoin de Python sur l'autre PC.
+(Mais vJoy doit être installé)
+
+
+═══════════════════════════════════════════════════════════════
+   ℹ️  Pour plus d'infos, consultez :
+   • INSTALLATION.md / USAGE.md
+   • QUICKSTART.md
+   • README_WINDOWS.md
+   • WINDOWS_SETUP.txt
+═══════════════════════════════════════════════════════════════

@@ -1,0 +1,184 @@
+╔══════════════════════════════════════════════════════════════════╗
+║                                                                  ║
+║        🎮  PS5 MACRO PLAYER - APPLICATION WINDOWS 🎮             ║
+║                                                                  ║
+║     Automatisez vos actions sur PS Remote Play avec vJoy         ║
+║                                                                  ║
+╚══════════════════════════════════════════════════════════════════╝
+
+
+📋 ÉTAPES D'INSTALLATION
+═══════════════════════════════════════════════════════════════════
+
+1️⃣  Installer vJoy (Driver de manette virtuelle)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+   🔗 https://github.com/njz3/vJoy/releases
+   
+   • Téléchargez vJoySetup.exe
+   • Installez-le
+   • Ouvrez "Configure vJoy" depuis le menu Démarrer
+   • Activez le Device #1
+   • Redémarrez Windows
+
+
+2️⃣  Créer l'exécutable
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+   
+   Option A - Simple (Recommandé):
+   • Double-cliquez sur BUILD.bat
+   • Attendez que la création se termine
+   • L'exe sera dans dist/PS5MacroPlayer.exe
+   
+   Option B - Manuel:
+   • Ouvrez un terminal
+   • Tapez: pip install pygame pyvjoy pyinstaller
+   • Tapez: python build_exe.py
+
+
+3️⃣  Utiliser l'application
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+   
+   • Lancez dist/PS5MacroPlayer.exe
+   • Sélectionnez un script dans la liste
+   • Choisissez le backend "Auto" ou "vJoy"
+   • Cliquez sur "▶️ Lancer"
+
+
+📝 CRÉER VOS SCRIPTS
+═══════════════════════════════════════════════════════════════════
+
+Les scripts sont des fichiers .txt dans le dossier macros/
+
+Exemple simple:
+
+    # Mon premier script
+    press cross
+    wait 1.0
+    release cross
+    tap triangle
+
+Commandes disponibles:
+   • press BOUTON       - Appuie sur un bouton
+   • release BOUTON     - Relâche un bouton  
+   • tap BOUTON         - Appuie brièvement
+   • hold BOUTON DURÉE  - Maintient X secondes
+   • wait DURÉE         - Attend X secondes
+   • stick left X Y     - Bouge le joystick
+   • trigger l2/r2 VAL  - Active une gâchette
+   • loop N ... end     - Répète N fois
+
+Boutons: cross, circle, square, triangle, l1, r1, l2, r2,
+         dpad_up, dpad_down, dpad_left, dpad_right, 
+         share, options, ps
+
+
+📚 EXEMPLES FOURNIS
+═══════════════════════════════════════════════════════════════════
+
+Dans le dossier macros/:
+   
+   ✓ test_complet.txt      - Test de toutes les commandes
+   ✓ hadouken.txt          - Combo Street Fighter
+   ✓ course.txt            - Course automobile
+   ✓ auto_farm.txt         - Farming automatique
+   ✓ jump_run.txt          - Plateforme (sauts)
+   ✓ menu_nav.txt          - Navigation dans menus
+   ✓ combo_fighting.txt    - Combos de combat
+   ✓ fishing_bot.txt       - Pêche automatique
+   ✓ afk_prevention.txt    - Anti-expulsion AFK
+
+
+🎮 AVEC PS REMOTE PLAY
+═══════════════════════════════════════════════════════════════════
+
+1. Lancez PS Remote Play
+2. Connectez-vous à votre PS5
+3. Lancez PS5MacroPlayer.exe
+4. Sélectionnez le backend "vJoy"
+5. Chargez votre script
+6. Cliquez sur "Lancer"
+
+⚠️  Important: Utilisez UNIQUEMENT le backend vJoy avec PS Remote Play!
+    Les autres backends (PyAutoGUI, Visual) ne fonctionneront pas.
+
+
+🐛 DÉPANNAGE
+═══════════════════════════════════════════════════════════════════
+
+❌ "vJoy device not found"
+   → Vérifiez que vJoy est installé
+   → Ouvrez "Configure vJoy" et activez Device #1
+   → Redémarrez l'application
+
+❌ PS Remote Play ne reçoit pas les inputs
+   → Utilisez le backend "vJoy" (pas PyAutoGUI)
+   → Vérifiez dans Configure vJoy que le device est activé
+   → Redémarrez PS Remote Play
+
+❌ Le script ne se lance pas
+   → Vérifiez la syntaxe dans le journal
+   → Testez avec le mode "Visuel" d'abord
+   → Regardez les messages d'erreur
+
+❌ "Python not found"
+   → L'exe n'a pas besoin de Python!
+   → Vous avez seulement besoin de vJoy
+
+
+📁 STRUCTURE DES FICHIERS
+═══════════════════════════════════════════════════════════════════
+
+Après le build:
+
+    PS5MacroPlayer/
+    ├── PS5MacroPlayer.exe    ← L'application
+    └── macros/               ← Vos scripts
+        ├── mon_script.txt
+        ├── hadouken.txt
+        └── ...
+
+Vous pouvez déplacer tout ce dossier n'importe où!
+
+
+📖 DOCUMENTATION COMPLÈTE
+═══════════════════════════════════════════════════════════════════
+
+• INSTALLATION.md      - Installation (Windows, macOS, vJoy, Python)
+• USAGE.md             - Utilisation (macros, GUI, SDK, API, dépannage)
+• QUICKSTART.md        - Résumé sur une page
+• README_WINDOWS.md    - Point d’entrée Windows
+• BUILD_WINDOWS.md     - Guide de build détaillé
+• README.md            - Vue d’ensemble du projet
+
+
+⚠️  AVERTISSEMENT
+═══════════════════════════════════════════════════════════════════
+
+• Utilisez ces macros de manière éthique
+• Ne trichez pas dans les jeux en ligne
+• Certains jeux peuvent bannir l'utilisation de macros
+• Respectez les conditions d'utilisation des jeux
+
+
+💡 ASTUCES
+═══════════════════════════════════════════════════════════════════
+
+1. Testez vos scripts en mode "Visuel" avant de les lancer
+2. Utilisez des commentaires (#) pour documenter vos scripts
+3. Ajustez les wait selon la vitesse du jeu
+4. N'oubliez pas les release après les press!
+5. Commencez simple puis complexifiez
+
+
+🆘 BESOIN D'AIDE?
+═══════════════════════════════════════════════════════════════════
+
+1. Vérifiez que vJoy est bien installé et configuré
+2. Testez avec un script simple d'abord (test_complet.txt)
+3. Regardez les messages dans le journal d'exécution
+4. Consultez USAGE.md (utilisation) et INSTALLATION.md (installation)
+
+
+═══════════════════════════════════════════════════════════════════
+Créé avec ❤️ pour automatiser vos sessions gaming 🎮
+═══════════════════════════════════════════════════════════════════

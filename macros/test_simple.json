@@ -1,0 +1,50 @@
+{
+  "name": "test_simple",
+  "version": "1.0",
+  "date": "2026-04-08T00:00:00",
+  "duration": 3.0,
+  "frames": [
+    {
+      "time": 0.0,
+      "buttons": {"CROSS": true},
+      "joysticks": {},
+      "triggers": {}
+    },
+    {
+      "time": 0.5,
+      "buttons": {},
+      "joysticks": {},
+      "triggers": {}
+    },
+    {
+      "time": 1.0,
+      "buttons": {"TRIANGLE": true},
+      "joysticks": {},
+      "triggers": {}
+    },
+    {
+      "time": 1.5,
+      "buttons": {},
+      "joysticks": {},
+      "triggers": {}
+    },
+    {
+      "time": 2.0,
+      "buttons": {"SQUARE": true},
+      "joysticks": {"left": {"x": 1.0, "y": 0.0}},
+      "triggers": {}
+    },
+    {
+      "time": 2.5,
+      "buttons": {},
+      "joysticks": {"left": {"x": 0.0, "y": 0.0}},
+      "triggers": {}
+    },
+    {
+      "time": 3.0,
+      "buttons": {"CIRCLE": true},
+      "joysticks": {},
+      "triggers": {"r2": 1.0}
+    }
+  ]
+}

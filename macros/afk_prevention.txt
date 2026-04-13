@@ -1,0 +1,16 @@
+# AFK Anti-Kick - Évite d'être expulsé pour inactivité
+# Bouge légèrement le joystick en boucle
+
+loop 0
+  # Joystick légèrement à droite
+  stick left 0.3 0.0
+  wait 5.0
+  
+  # Joystick légèrement à gauche
+  stick left -0.3 0.0
+  wait 5.0
+  
+  # Centre
+  stick center
+  wait 2.0
+end

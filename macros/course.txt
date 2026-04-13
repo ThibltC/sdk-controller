@@ -1,0 +1,22 @@
+# Course automobile - Exemple avec joysticks et triggers
+# Accélère, tourne, freine
+
+# Démarrage - Accélération
+trigger r2 1.0
+wait 2.0
+
+# Virage à droite
+stick left 0.7 0.0
+wait 1.0
+stick left 0.0 0.0
+
+# Virage à gauche
+stick left -0.7 0.0
+wait 1.0
+stick left 0.0 0.0
+
+# Freinage
+trigger r2 0.0
+trigger l2 1.0
+wait 0.5
+trigger l2 0.0

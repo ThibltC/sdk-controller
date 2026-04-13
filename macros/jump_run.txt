@@ -1,0 +1,19 @@
+# Jump and Run - Jeu de plateforme
+# Avance en sautant
+
+loop 5
+  # Avance
+  stick left 1.0 0.0
+  wait 0.5
+  
+  # Saute
+  tap cross
+  wait 0.8
+  
+  # Arrête de bouger
+  stick center
+  wait 0.2
+end
+
+# Centre et arrêt
+stick center

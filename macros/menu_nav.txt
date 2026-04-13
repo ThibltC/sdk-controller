@@ -1,0 +1,15 @@
+# Menu Navigation - Navigation dans les menus
+# Descend dans un menu et sélectionne
+
+# Descend 5 fois
+loop 5
+  tap dpad_down
+  wait 0.3
+end
+
+# Sélectionne
+tap cross
+wait 1.0
+
+# Retour
+tap circle

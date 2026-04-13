@@ -1,0 +1,27 @@
+# Fishing Bot - Pêche automatique
+# Pour jeux avec mécanisme de pêche simple
+
+loop 0
+  # Lance la canne
+  tap circle
+  wait 3.0
+  
+  # Attend le poisson (ajustez selon le jeu)
+  wait 5.0
+  
+  # Remonte (ferrage)
+  press cross
+  wait 0.5
+  release cross
+  
+  # Remonte la canne
+  loop 10
+    trigger r2 1.0
+    wait 0.3
+    trigger r2 0.0
+    wait 0.1
+  end
+  
+  # Pause avant de relancer
+  wait 2.0
+end

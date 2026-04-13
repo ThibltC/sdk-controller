@@ -1,0 +1,7 @@
+# Farm automatique - Exemple de boucle infinie
+# Appuie sur X toutes les 5 secondes
+
+loop 0
+  tap cross
+  wait 5.0
+end

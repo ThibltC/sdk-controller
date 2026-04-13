@@ -1,0 +1,44 @@
+```
+╔════════════════════════════════════════════════════════════════════╗
+║                   🎮 PS5 MACRO PLAYER GUI 🎮                       ║
+╠════════════════════════════════════════════════════════════════════╣
+║                                                                    ║
+║  📂 Scripts disponibles     │  ℹ️ Script sélectionné              ║
+║  ━━━━━━━━━━━━━━━━━━━━━━━━━━━│━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ ║
+║  > hadouken.txt             │  hadouken.txt                       ║
+║    course.txt               │  8 commandes                        ║
+║    auto_farm.txt            │                                     ║
+║    test_complet.txt         │  🔧 Backend                         ║
+║    jump_run.txt             │  ◉ Auto (recommandé)                ║
+║    menu_nav.txt             │  ◯ vJoy (Windows)                   ║
+║    combo_fighting.txt       │  ◯ PyAutoGUI (Clavier)              ║
+║    fishing_bot.txt          │  ◯ Visuel (Test)                    ║
+║    afk_prevention.txt       │                                     ║
+║                             │  ┌──────────┐  ┌──────────┐         ║
+║  ┌────────────────────┐     │  │▶️ Lancer │  │⏹️ Arrêter│         ║
+║  │  🔄 Actualiser     │     │  └──────────┘  └──────────┘         ║
+║  └────────────────────┘     │                                     ║
+║                             │  📜 Journal d'exécution             ║
+║                             │  ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ ║
+║                             │  ▶️ DÉMARRAGE: hadouken.txt        ║
+║                             │  Backend: auto                      ║
+║                             │  📖 Lecture du script               ║
+║                             │  ✅ 8 commandes chargées            ║
+║                             │  ⬇️ Press DPAD_DOWN                 ║
+║                             │  ⬆️ Release DPAD_DOWN               ║
+║                             │  ⬇️ Press DPAD_RIGHT                ║
+║                             │  ⬆️ Release DPAD_RIGHT              ║
+║                             │  👆 Tap SQUARE                      ║
+║                             │  ✅ Script terminé                  ║
+║                             │                                     ║
+╠════════════════════════════════════════════════════════════════════╣
+║  Prêt                                                              ║
+╚════════════════════════════════════════════════════════════════════╝
+```
+
+Interface graphique moderne avec:
+- Liste de tous vos scripts
+- Sélection du backend (vJoy, PyAutoGUI, Visual)
+- Boutons Lancer / Arrêter
+- Journal d'exécution en temps réel
+- Actualisation automatique des scripts

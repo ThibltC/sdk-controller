@@ -1,0 +1,144 @@
+
+ ██████╗ ███████╗███████╗     ██████╗ ██████╗ ███╗   ██╗████████╗██████╗  ██████╗ ██╗     ██╗     ███████╗██████╗ 
+ ██╔══██╗██╔════╝██╔════╝    ██╔════╝██╔═══██╗████╗  ██║╚══██╔══╝██╔══██╗██╔═══██╗██║     ██║     ██╔════╝██╔══██╗
+ ██████╔╝███████╗███████╗    ██║     ██║   ██║██╔██╗ ██║   ██║   ██████╔╝██║   ██║██║     ██║     █████╗  ██████╔╝
+ ██╔═══╝ ╚════██║╚════██║    ██║     ██║   ██║██║╚██╗██║   ██║   ██╔══██╗██║   ██║██║     ██║     ██╔══╝  ██╔══██╗
+ ██║     ███████║███████║    ╚██████╗╚██████╔╝██║ ╚████║   ██║   ██║  ██║╚██████╔╝███████╗███████╗███████╗██║  ██║
+ ╚═╝     ╚══════╝╚══════╝     ╚═════╝ ╚═════╝ ╚═╝  ╚═══╝   ╚═╝   ╚═╝  ╚═╝ ╚═════╝ ╚══════╝╚══════╝╚══════╝╚═╝  ╚═╝
+                                                                                                                      
+                                    SDK Python pour Manette PS5 DualSense
+                                         Compatible macOS, Linux & Windows
+                                                   Version 1.0
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+🎮 FONCTIONNALITÉS
+
+  ✅ Lecture complète des inputs (boutons, joysticks, triggers, D-Pad)
+  ✅ Support Bluetooth & USB
+  ✅ Mode callbacks (événementiel) et polling (boucle personnalisée)
+  ✅ Zone morte configurable pour les joysticks
+  ✅ Compatible PS Remote Play
+  ✅ 6 exemples complets fournis
+  ✅ Documentation en français
+  ✅ Script d'installation automatique
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+📦 CONTENU DU SDK
+
+  📚 Documentation                          🎮 SDK Principal
+  ├─ README.md            (7.5 KB)         └─ ps5_controller.py      (12 KB)
+  ├─ QUICKSTART.md        (3.5 KB)            ├─ PS5Controller       [mode callbacks]
+  └─ PROJECT_SUMMARY.md   (8.0 KB)            ├─ PS5ControllerSimple [mode polling]
+                                               ├─ PS5Button           [énumération]
+  🔧 Configuration                             └─ ControllerState     [état]
+  ├─ requirements.txt
+  ├─ setup.sh             (script auto)    🧪 Test
+  └─ .gitignore                            └─ test_detection.py     (1.6 KB)
+
+  📚 Exemples (6 scripts complets)
+  ├─ example_basic.py         Test de tous les boutons + callbacks
+  ├─ example_simple.py        Intégration dans boucle personnalisée
+  ├─ example_game.py          Mini-jeu de démonstration
+  ├─ example_monitor.py       Interface visuelle temps réel ⭐
+  ├─ example_recorder.py      Enregistrement/replay d'inputs
+  └─ example_remote_play.py   Stats + combos pour PS Remote Play ⭐
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+🚀 DÉMARRAGE RAPIDE
+
+  1️⃣  Installation
+      cd ps5-controller-sdk
+      ./setup.sh
+
+  2️⃣  Activation de l'environnement
+      source venv/bin/activate
+
+  3️⃣  Connexion de la manette
+      Bluetooth: PS + SHARE pendant 3 secondes
+      USB: Branchez le câble USB-C
+
+  4️⃣  Test
+      python3 test_detection.py
+
+  5️⃣  Lancez un exemple
+      python3 example_monitor.py    # Interface visuelle complète
+      python3 example_basic.py      # Test de tous les boutons
+      python3 example_game.py       # Mini-jeu
+      python3 example_remote_play.py # Stats pour PS Remote Play
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+💻 UTILISATION DANS VOTRE CODE
+
+  Mode Callbacks (Événementiel - Recommandé pour réactivité)
+  ┌────────────────────────────────────────────────────────────┐
+  │ from ps5_controller import PS5Controller, PS5Button        │
+  │                                                             │
+  │ controller = PS5Controller(deadzone=0.15)                  │
+  │                                                             │
+  │ @controller.on_button_press(PS5Button.CROSS)               │
+  │ def on_cross(state):                                       │
+  │     print("X pressé!")                                     │
+  │     print(f"Joystick: {state.joysticks.left_x}")          │
+  │                                                             │
+  │ controller.run(fps=60)                                     │
+  └────────────────────────────────────────────────────────────┘
+
+  Mode Polling (Boucle personnalisée - Recommandé pour intégration)
+  ┌────────────────────────────────────────────────────────────┐
+  │ from ps5_controller import PS5ControllerSimple, PS5Button  │
+  │ import time                                                 │
+  │                                                             │
+  │ controller = PS5ControllerSimple(deadzone=0.15)            │
+  │                                                             │
+  │ while True:                                                 │
+  │     state = controller.update()                            │
+  │                                                             │
+  │     if state.buttons[PS5Button.CROSS]:                     │
+  │         # Votre action ici                                 │
+  │         pass                                                │
+  │                                                             │
+  │     time.sleep(0.016)  # ~60 FPS                           │
+  │                                                             │
+  │ controller.close()                                         │
+  └────────────────────────────────────────────────────────────┘
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+🎯 CAS D'USAGE
+
+  🎮 Développement de jeu          Intégrez le support manette PS5 dans vos jeux Python
+  🤖 Automatisation                Enregistrez et rejouez des séquences d'inputs
+  📊 Statistiques                  Collectez des stats pendant vos sessions PS Remote Play
+  🔧 Contrôle personnalisé         Mappez les boutons à des actions système
+  🧪 Tests & Debugging             Moniteur visuel pour vérifier votre manette
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+📊 STATISTIQUES DU PROJET
+
+  📝 Lignes de code:        2106 lignes (Python + Markdown)
+  📚 Fichiers Python:       8 fichiers (SDK + 6 exemples + test)
+  📖 Documentation:         3 fichiers (README, QUICKSTART, SUMMARY)
+  🎮 Boutons supportés:     16 boutons (X, O, □, △, L1, R1, L2, R2, etc.)
+  🕹️  Axes supportés:       6 axes (2 joysticks + 2 triggers)
+  ⚙️  Dépendances:          1 seule (pygame)
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+📖 DOCUMENTATION
+
+  Pour aller plus loin:
+    • QUICKSTART.md      - Guide de démarrage rapide
+    • README.md          - Documentation complète
+    • PROJECT_SUMMARY.md - Vue d'ensemble du projet
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+                                    Créé avec ❤️  pour les gamers qui codent 🎮
+                                           SDK Open Source - Libre d'utilisation
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━

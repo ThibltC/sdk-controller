@@ -1,0 +1,7 @@
+# Exemple personnalisé - Créez votre propre macro ici
+# Supprimez ce commentaire et écrivez vos commandes
+
+# Exemple simple :
+press cross
+wait 10.0
+release cross

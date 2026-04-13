@@ -1,0 +1,32 @@
+# Combo Fighting - Combo de jeu de combat avancé
+# Enchaînement de coups
+
+# Combo 1: Light attacks
+tap square
+wait 0.15
+tap square
+wait 0.15
+tap triangle
+wait 0.5
+
+# Combo 2: Heavy finish
+hold square 0.3
+wait 0.2
+tap circle
+wait 0.8
+
+# Combo 3: Special move (Hadouken)
+press dpad_down
+wait 0.1
+press dpad_right
+release dpad_down
+wait 0.1
+release dpad_right
+tap square
+wait 1.0
+
+# Combo 4: Jump attack
+tap cross
+wait 0.3
+tap triangle
+wait 0.5
